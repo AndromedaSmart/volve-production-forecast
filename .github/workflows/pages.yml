@@ -1,0 +1,27 @@
+name: Deploy demo to GitHub Pages
+on:
+  push:
+    branches: [v3-direct-forecast]
+    paths: [volve_v3.py, volve_app.py, build_pages.py, data/data.xlsx, .github/workflows/pages.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas scikit-learn openpyxl numpy
+      - run: python build_pages.py --data data/data.xlsx --out site
+      - name: Publish to gh-pages
+        run: |
+          cd site
+          git init -b gh-pages
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy demo"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
