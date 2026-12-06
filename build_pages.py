@@ -24,9 +24,7 @@ async function api(u,b){
     const e=_demo.items[m.cutoff+'|'+(m.use_hours?1:0)];return {model:m,result:pick(e.forecast,Object.keys(m.fluids))}}
   throw new Error('Неизвестный запрос')}
 """
-NOTICE = ('<div style="background:#FFF4D6;color:#5A4300;padding:10px 32px;font-size:13px">'
-          'Демонстрационная версия: результаты рассчитаны заранее для всех дат отсечения. '
-          'Для своих данных запустите приложение локально (см. README).</div>')
+NOTICE = ''
 
 def make_page():
     lines = A.PAGE.split('\n')
