@@ -89,6 +89,7 @@ main{max-width:1280px;margin:20px auto;padding:0 20px;display:grid;grid-template
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}.card h2{margin:0 0 12px;font-size:17px}
 .el{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:stretch}
+.fields.one{grid-template-columns:minmax(0,480px)}
 .row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}label{display:block;font-size:13px;color:var(--grey);margin-bottom:4px}
 select,input[type=text]{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;min-width:190px;max-width:100%;width:100%}
 .chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--navy);margin-right:12px}
@@ -115,7 +116,7 @@ button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}.hin
 <div class='btnrow'><button id='btrain' onclick='doTrain()'>Обучить</button></div>
 <div class='hint el'>Выбор процедуры идёт только по внутренней проверке на трёх отсечениях до даты отсечения; будущие значения не используются. Режим с часами — оценка эффекта часов, а не прогноз по настоящему плану.</div><div id='m1'></div></div>
 <div id='tr' class='hidden'></div></section>
-<section id='p2' class='hidden'><div class='card'><h2>Параметры прогноза</h2><div class='fields'><div class='el'><label for='mod'>Обученная модель</label><select id='mod'></select></div></div><div class='btnrow'><button id='bfc' onclick='doForecast()'>Построить прогноз</button></div><div id='m2'></div></div><div id='fc'></div></section>
+<section id='p2' class='hidden'><div class='card'><h2>Параметры прогноза</h2><div class='fields one'><div class='el'><label for='mod'>Обученная модель</label><select id='mod'></select></div></div><div class='btnrow'><button id='bfc' onclick='doForecast()'>Построить прогноз</button></div><div id='m2'></div></div><div id='fc'></div></section>
 </div></main><script>
 const $=id=>document.getElementById(id);let MODEL=null;
 async function api(u,b){const r=await fetch(u,{method:b?'POST':'GET',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const j=await r.json();if(!r.ok)throw new Error(j.error||'Ошибка сервера');return j}
