@@ -86,8 +86,8 @@ header{background:var(--navy);color:#fff;padding:12px 32px;display:flex;align-it
 .brand{display:flex;flex-direction:column;align-items:center;gap:3px}.brand svg{width:44px;height:44px;display:block}.brand b{font-size:13px;font-weight:700;letter-spacing:.1em}
 main{max-width:1280px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
 .side{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}.content{min-width:0}
-.step{padding:14px 16px;border-radius:10px;background:#fff;border:2px solid var(--line);cursor:pointer;font-weight:600;font-size:16px;letter-spacing:-.005em}
-.step small{display:block;font-weight:400;font-size:13px;color:var(--grey);margin-top:2px}.step.active{background:var(--blue);color:#fff;border-color:var(--blue)}.step.active small{color:#DDE8FA}
+.step{padding:14px 16px;border-radius:10px;background:#fff;border:2px solid var(--line);cursor:pointer;font-weight:600;font-size:16px;letter-spacing:-.005em;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.step small{display:block;font-weight:400;font-size:13px;color:var(--grey);margin-top:2px;transition:color .25s ease}.step.active{background:var(--blue);color:#fff;border-color:var(--blue)}.step.active small{color:#DDE8FA}.step:hover{background:var(--blue);color:#fff;border-color:var(--blue)}.step:hover small{color:#DDE8FA}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}.card h2{margin:0 0 12px;font-size:18px;font-weight:700;letter-spacing:-.01em}
 .el{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:stretch}
