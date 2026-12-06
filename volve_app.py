@@ -77,69 +77,76 @@ def forecast(body):
         res[fl]=row
     return dict(model=m,result=res)
 
-PAGE=r"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Volve — обучение и прогноз</title><style>
-:root{--navy:#142B4D;--blue:#185ABD;--grey:#55616F;--light:#EEF3FA;--line:#D5DEEB;--ok:#15856E;--warn:#B43A3A}
+PAGE=r"""<!doctype html><html lang='ru'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Обучение и прогноз добычи</title><style>
+:root{--navy:#142B4D;--blue:#185ABD;--grey:#55616F;--light:#EEF3FA;--line:#B9C7DC;--ok:#15856E;--warn:#B43A3A}
 *{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Calibri,Arial,sans-serif;color:var(--navy);background:#F6F8FC}
 header{background:var(--navy);color:#fff;padding:16px 32px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#BFD4F2;font-size:13px}
-main{max-width:1080px;margin:20px auto;padding:0 20px}.steps{display:flex;gap:8px;margin-bottom:16px}
-.step{flex:1;padding:12px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);cursor:pointer;font-weight:600}
-.step small{display:block;font-weight:400;color:var(--grey)}.step.active{background:var(--blue);color:#fff;border-color:var(--blue)}.step.active small{color:#DDE8FA}
+main{max-width:1280px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}.content{min-width:0}
+.step{padding:14px 16px;border-radius:10px;background:#fff;border:2px solid var(--line);cursor:pointer;font-weight:600;font-size:16px}
+.step small{display:block;font-weight:400;font-size:13px;color:var(--grey);margin-top:2px}.step.active{background:var(--blue);color:#fff;border-color:var(--blue)}.step.active small{color:#DDE8FA}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}.card h2{margin:0 0 12px;font-size:17px}
+.el{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:stretch}
 .row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}label{display:block;font-size:13px;color:var(--grey);margin-bottom:4px}
-select,input[type=text]{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;min-width:190px}
+select,input[type=text]{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;min-width:190px;max-width:100%;width:100%}
 .chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--navy);margin-right:12px}
-button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:15px;font-weight:600;cursor:pointer}button:disabled{background:#9DB5DB;cursor:wait}
-button.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}.hint{font-size:12.5px;color:var(--grey);margin-top:8px}
-.msg{padding:10px 14px;border-radius:8px;margin-top:12px;font-size:14px}.err{background:#FDEEEE;color:var(--warn)}.okm{background:#E8F5F1;color:var(--ok)}
-table{border-collapse:collapse;width:100%;font-size:14px}th{background:var(--blue);color:#fff;text-align:left;padding:7px 10px}td{padding:7px 10px;border-bottom:1px solid var(--line)}tr.best td{font-weight:700;background:var(--light)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.kpi{display:flex;gap:12px;margin:10px 0}.kpi div{background:var(--light);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--grey)}.kpi b{display:block;font-size:18px;color:var(--navy)}
+button{background:var(--blue);color:#fff;border:2px solid var(--navy);border-radius:8px;padding:10px 20px;font-size:15px;font-weight:600;cursor:pointer}button:disabled{background:#9DB5DB;cursor:wait}
+button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}.hint{font-size:12.5px;color:var(--grey);margin-top:12px}
+.msg{padding:10px 14px;border-radius:8px;margin-top:12px;font-size:14px;border:1px solid}.err{background:#FDEEEE;color:var(--warn);border-color:var(--warn)}.okm{background:#E8F5F1;color:var(--ok);border-color:var(--ok)}
+.tw{padding:0;overflow:hidden}table{border-collapse:collapse;width:100%;font-size:14px}th{background:var(--blue);color:#fff;text-align:left;padding:7px 10px}td{padding:7px 10px;border-bottom:1px solid var(--line)}tr.best td{font-weight:700;background:var(--light)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid .card{display:flex;flex-direction:column;gap:10px}.grid .card h2{margin:0}
+.kpi{display:flex;gap:12px;margin:0;flex-wrap:wrap}.kpi div{background:var(--light);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--grey)}.kpi b{display:block;font-size:18px;color:var(--navy)}
 .legend{font-size:12px;color:var(--grey)}.legend span{margin-right:12px}.hidden{display:none}svg text{font-size:11px;fill:#55616F}
+.go{display:flex;justify-content:flex-end}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+@media(max-width:760px){main{grid-template-columns:1fr}.side{flex-direction:row;position:static}.step{flex:1}}
 </style></head><body>
-<header><h1>Прогноз добычи месторождения Volve</h1><p>Обучение и прогноз на 6 месяцев · данные: <span id="dp"></span></p></header>
+<header><h1>Прогноз добычи месторождения</h1><p>Обучение и прогноз на 6 месяцев · данные: <span id='dp'></span></p></header>
 <main>
-<div class="steps"><div class="step active" id="s1" onclick="show(1)">1. Обучение<small>выбор процедуры по истории</small></div><div class="step" id="s2" onclick="show(2)">2. Прогноз<small>6 месяцев вперёд</small></div></div>
-<section id="p1"><div class="card"><h2>Параметры обучения</h2><div class="row">
-<div><label for="cut">Дата отсечения (последний известный месяц)</label><select id="cut"></select></div>
-<div><label>Что прогнозируем</label><div class="row" style="gap:0"><span class="chk"><input type="checkbox" id="foil" checked>Нефть</span><span class="chk"><input type="checkbox" id="fgas" checked>Газ</span></div></div>
-<div><label>Режим</label><span class="chk"><input type="checkbox" id="hrs">Использовать фактические часы работы</span></div>
-<button id="btrain" onclick="doTrain()">Обучить</button></div>
-<div class="hint">Выбор процедуры идёт только по внутренней проверке на трёх отсечениях до даты отсечения; будущие значения не используются. Режим с часами — оценка эффекта часов, а не прогноз по настоящему плану.</div><div id="m1"></div></div>
-<div id="tr" class="hidden"></div></section>
-<section id="p2" class="hidden"><div class="card"><h2>Параметры прогноза</h2><div class="row"><div><label for="mod">Обученная модель</label><select id="mod" style="min-width:420px"></select></div><button id="bfc" onclick="doForecast()">Построить прогноз</button></div><div id="m2"></div></div><div id="fc"></div></section>
-</main><script>
+<nav class='side'><div class='step active' id='s1' onclick='show(1)'>Обучение<small>Выбор процедуры по истории</small></div><div class='step' id='s2' onclick='show(2)'>Прогноз<small>Прогноз на 6 месяцев вперёд</small></div></nav>
+<div class='content'>
+<section id='p1'><div class='card'><h2>Параметры обучения</h2><div class='fields'>
+<div class='el'><label for='cut'>Дата отсечения (последний известный месяц)</label><select id='cut'></select></div>
+<div class='el'><label>Что прогнозируем</label><div class='row' style='gap:0'><span class='chk'><input type='checkbox' id='foil' checked>Нефть</span><span class='chk'><input type='checkbox' id='fgas' checked>Газ</span></div></div>
+<div class='el'><label>Режим</label><span class='chk'><input type='checkbox' id='hrs'>Использовать фактические часы работы</span></div>
+<div class='el' style='display:flex;align-items:center'><button id='btrain' onclick='doTrain()'>Обучить</button></div></div>
+<div class='hint el'>Выбор процедуры идёт только по внутренней проверке на трёх отсечениях до даты отсечения; будущие значения не используются. Режим с часами — оценка эффекта часов, а не прогноз по настоящему плану.</div><div id='m1'></div></div>
+<div id='tr' class='hidden'></div></section>
+<section id='p2' class='hidden'><div class='card'><h2>Параметры прогноза</h2><div class='fields'><div class='el'><label for='mod'>Обученная модель</label><select id='mod'></select></div><div class='el' style='display:flex;align-items:center'><button id='bfc' onclick='doForecast()'>Построить прогноз</button></div></div><div id='m2'></div></div><div id='fc'></div></section>
+</div></main><script>
 const $=id=>document.getElementById(id);let MODEL=null;
 async function api(u,b){const r=await fetch(u,{method:b?'POST':'GET',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const j=await r.json();if(!r.ok)throw new Error(j.error||'Ошибка сервера');return j}
-function msg(id,t,c){$(id).innerHTML=t?`<div class="msg ${c}">${t}</div>`:''}
+function msg(id,t,c){$(id).innerHTML=t?`<div class='msg ${c}'>${t}</div>`:''}
 function show(n){$('p1').classList.toggle('hidden',n!=1);$('p2').classList.toggle('hidden',n!=2);$('s1').classList.toggle('active',n==1);$('s2').classList.toggle('active',n==2);if(n==2)loadModels()}
 const f1=v=>v==null?'—':v.toFixed(1)
 async function init(){const i=await api('/api/info');$('dp').textContent=i.data+' (до '+i.last+')';$('cut').innerHTML=i.months.map(m=>`<option ${m=='2015-12'?'selected':''}>${m}</option>`).join('');fillModels(i.models)}
-function fillModels(ms,sel){$('mod').innerHTML=ms.length?ms.slice().reverse().map(m=>`<option value="${m.id}" ${m.id==sel?'selected':''}>${m.title}</option>`).join(''):'<option value="">Нет обученных моделей — выполните шаг 1</option>'}
+function fillModels(ms,sel){$('mod').innerHTML=ms.length?ms.slice().reverse().map(m=>`<option value='${m.id}' ${m.id==sel?'selected':''}>${m.title}</option>`).join(''):`<option value=''>Нет обученных моделей — сначала выполните обучение</option>`}
 async function loadModels(){const i=await api('/api/info');fillModels(i.models,MODEL&&MODEL.id)}
 async function doTrain(){const fl=[$('foil').checked&&'oil',$('fgas').checked&&'gas'].filter(Boolean);if(!fl.length){msg('m1','Выберите хотя бы один показатель.','err');return}
 $('btrain').disabled=true;$('btrain').textContent='Идёт обучение…';msg('m1','');
 try{const m=await api('/api/train',{cutoff:$('cut').value,fluids:fl,use_hours:$('hrs').checked});MODEL=m;renderTrain(m);msg('m1','Обучение завершено, модель сохранена.','okm')}catch(e){msg('m1',e.message,'err')}
 $('btrain').disabled=false;$('btrain').textContent='Обучить'}
-function renderTrain(m){let h='<div class="grid">';for(const [k,s] of Object.entries(m.fluids)){h+=`<div class="card"><h2>${k=='oil'?'Нефть':'Газ'}: выбрано «${s.label}»</h2><div class="kpi"><div>Внутренняя ошибка WAPE<b>${f1(s.inner_wape)}%</b></div><div>Отсечение<b>${m.cutoff}</b></div></div><table><tr><th>Процедура</th><th>Внутр. WAPE, %</th></tr>${s.table.map((r,i)=>`<tr class="${i==0?'best':''}"><td>${r.label}</td><td>${f1(r.wape)}</td></tr>`).join('')}</table></div>`}
-h+='</div><div style="text-align:right"><button onclick="goFc()">Перейти к прогнозу →</button></div>';$('tr').innerHTML=h;$('tr').classList.remove('hidden')}
+function renderTrain(m){let h=`<div class='grid'>`;for(const [k,s] of Object.entries(m.fluids)){h+=`<div class='card'><h2>${k=='oil'?'Нефть':'Газ'}: выбрано «${s.label}»</h2><div class='kpi'><div>Внутренняя ошибка WAPE<b>${f1(s.inner_wape)}%</b></div><div>Отсечение<b>${m.cutoff}</b></div></div><div class='el tw'><table><tr><th>Процедура</th><th>Внутр. WAPE, %</th></tr>${s.table.map((r,i)=>`<tr class='${i==0?'best':''}'><td>${r.label}</td><td>${f1(r.wape)}</td></tr>`).join('')}</table></div></div>`}
+h+=`</div><div class='go'><button onclick='goFc()'>Перейти к прогнозу →</button></div>`;$('tr').innerHTML=h;$('tr').classList.remove('hidden')}
 async function goFc(){show(2);await loadModels();doForecast()}
-async function doForecast(){const id=$('mod').value;if(!id){msg('m2','Сначала обучите модель на шаге 1.','err');return}$('bfc').disabled=true;$('bfc').textContent='Считаю…';msg('m2','');
+async function doForecast(){const id=$('mod').value;if(!id){msg('m2','Сначала выполните обучение.','err');return}$('bfc').disabled=true;$('bfc').textContent='Считаю…';msg('m2','');
 try{const r=await api('/api/forecast',{model_id:id});renderFc(r)}catch(e){msg('m2',e.message,'err')}$('bfc').disabled=false;$('bfc').textContent='Построить прогноз'}
 function chart(d){const W=500,H=250,L=52,R=12,T=14,B=30;const all=[...d.hist,...d.forecast,...d.baseline,...(d.actual||[])];const mx=Math.max(...all)*1.08,mn=0;const nt=d.hist.length+d.forecast.length;
 const X=i=>L+(W-L-R)*i/(nt-1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));const n0=d.hist.length;
 const pts=(arr,off)=>arr.map((v,i)=>`${X(i+off)},${Y(v)}`).join(' ');
-let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;for(let g=0;g<=4;g++){const v=mn+(mx-mn)*g/4;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E3E9F3"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(v<10?1:0)}</text>`}
-const all_d=[...d.hist_dates,...d.dates];[0,Math.floor(n0/2),n0-1,n0+5].forEach(i=>{s+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${all_d[i]}</text>`});
-s+=`<rect x="${X(n0-0.5)}" y="${T}" width="${X(nt-1)-X(n0-0.5)}" height="${H-T-B}" fill="#EAF1FB" opacity=".6"/>`;
-s+=`<polyline fill="none" stroke="#8B99AC" stroke-width="2" points="${pts(d.hist,0)}"/>`;
-s+=`<polyline fill="none" stroke="#15856E" stroke-width="1.5" stroke-dasharray="5 4" points="${pts([d.hist[n0-1],...d.baseline],n0-1)}"/>`;
-if(d.actual)s+=`<polyline fill="none" stroke="#111" stroke-width="2" points="${pts([d.hist[n0-1],...d.actual],n0-1)}"/>`;
-s+=`<polyline fill="none" stroke="#185ABD" stroke-width="3.2" points="${pts([d.hist[n0-1],...d.forecast],n0-1)}"/>`;d.forecast.forEach((v,i)=>s+=`<polygon fill="#185ABD" stroke="#fff" points="${X(n0+i)},${Y(v)-6} ${X(n0+i)+6},${Y(v)} ${X(n0+i)},${Y(v)+6} ${X(n0+i)-6},${Y(v)}"/>`);
+let s=`<svg viewBox='0 0 ${W} ${H}' width='100%'>`;for(let g=0;g<=4;g++){const v=mn+(mx-mn)*g/4;s+=`<line x1='${L}' x2='${W-R}' y1='${Y(v)}' y2='${Y(v)}' stroke='#E3E9F3'/><text x='${L-6}' y='${Y(v)+4}' text-anchor='end'>${v.toFixed(v<10?1:0)}</text>`}
+const all_d=[...d.hist_dates,...d.dates];[0,Math.floor(n0/2),n0-1,n0+5].forEach(i=>{s+=`<text x='${X(i)}' y='${H-10}' text-anchor='middle'>${all_d[i]}</text>`});
+s+=`<rect x='${X(n0-0.5)}' y='${T}' width='${X(nt-1)-X(n0-0.5)}' height='${H-T-B}' fill='#EAF1FB' opacity='.6'/>`;
+s+=`<polyline fill='none' stroke='#8B99AC' stroke-width='2' points='${pts(d.hist,0)}'/>`;
+s+=`<polyline fill='none' stroke='#15856E' stroke-width='1.5' stroke-dasharray='5 4' points='${pts([d.hist[n0-1],...d.baseline],n0-1)}'/>`;
+if(d.actual)s+=`<polyline fill='none' stroke='#111' stroke-width='2' points='${pts([d.hist[n0-1],...d.actual],n0-1)}'/>`;
+s+=`<polyline fill='none' stroke='#185ABD' stroke-width='3.2' points='${pts([d.hist[n0-1],...d.forecast],n0-1)}'/>`;d.forecast.forEach((v,i)=>s+=`<polygon fill='#185ABD' stroke='#fff' points='${X(n0+i)},${Y(v)-6} ${X(n0+i)+6},${Y(v)} ${X(n0+i)},${Y(v)+6} ${X(n0+i)-6},${Y(v)}'/>`);
 return s+'</svg>'}
-function renderFc(r){const m=r.model;let h='<div class="grid">';for(const [k,d] of Object.entries(r.result)){const csv='data:text/csv;charset=utf-8,'+encodeURIComponent('месяц;прогноз;медиана 6 мес.;факт\n'+d.dates.map((x,i)=>[x,d.forecast[i],d.baseline[i],d.actual?d.actual[i]:''].join(';')).join('\n'));
-h+=`<div class="card"><h2>${k=='oil'?'Нефть':'Газ'}: прогноз на 6 месяцев</h2><div class="legend"><span style="color:#185ABD">◆ Прогноз («${d.label}»)</span><span style="color:#15856E">- - Медиана 6 мес.</span><span style="color:#8B99AC">— История</span>${d.actual?'<span style="color:#111">— Факт</span>':''}</div>${chart(d)}<div class="hint">Ось Y — ${d.unit}</div>${d.wape!=null?`<div class="kpi"><div>Ошибка прогноза WAPE<b>${f1(d.wape)}%</b></div><div>Медиана 6 мес. (для сравнения)<b>${f1(d.wape_base)}%</b></div></div>`:'<div class="hint">Факт за эти месяцы в данных отсутствует — оценка ошибки недоступна.</div>'}${d.note?`<div class="msg err">${d.note}</div>`:''}
-<table><tr><th>Месяц</th><th>Прогноз</th><th>Медиана 6 мес.</th>${d.actual?'<th>Факт</th>':''}</tr>${d.dates.map((x,i)=>`<tr><td>${x}</td><td>${d.forecast[i].toFixed(2)}</td><td>${d.baseline[i].toFixed(2)}</td>${d.actual?`<td>${d.actual[i].toFixed(2)}</td>`:''}</tr>`).join('')}</table><p><a href="${csv}" download="forecast_${k}_${m.cutoff}.csv"><button class="ghost">Скачать CSV</button></a></p></div>`}
+function renderFc(r){const m=r.model;let h=`<div class='grid'>`;for(const [k,d] of Object.entries(r.result)){const csv='data:text/csv;charset=utf-8,'+encodeURIComponent('месяц;прогноз;медиана 6 мес.;факт\n'+d.dates.map((x,i)=>[x,d.forecast[i],d.baseline[i],d.actual?d.actual[i]:''].join(';')).join('\n'));
+h+=`<div class='card'><h2>${k=='oil'?'Нефть':'Газ'}: прогноз на 6 месяцев</h2><div class='legend el'><span style='color:#185ABD'>◆ Прогноз («${d.label}»)</span><span style='color:#15856E'>- - Медиана 6 мес.</span><span style='color:#8B99AC'>— История</span>${d.actual?`<span style='color:#111'>— Факт</span>`:''}</div><div class='el'>${chart(d)}<div class='hint' style='margin-top:4px'>Ось Y — ${d.unit}</div></div>${d.wape!=null?`<div class='kpi'><div>Ошибка прогноза WAPE<b>${f1(d.wape)}%</b></div><div>Медиана 6 мес. (для сравнения)<b>${f1(d.wape_base)}%</b></div></div>`:`<div class='hint el' style='margin:0'>Факт за эти месяцы в данных отсутствует — оценка ошибки недоступна.</div>`}${d.note?`<div class='msg err' style='margin:0'>${d.note}</div>`:''}
+<div class='el tw'><table><tr><th>Месяц</th><th>Прогноз</th><th>Медиана 6 мес.</th>${d.actual?'<th>Факт</th>':''}</tr>${d.dates.map((x,i)=>`<tr><td>${x}</td><td>${d.forecast[i].toFixed(2)}</td><td>${d.baseline[i].toFixed(2)}</td>${d.actual?`<td>${d.actual[i].toFixed(2)}</td>`:''}</tr>`).join('')}</table></div><div class='el' style='align-self:flex-start'><a href='${csv}' download='forecast_${k}_${m.cutoff}.csv'><button class='ghost'>Скачать CSV</button></a></div></div>`}
 $('fc').innerHTML=h+'</div>'}
 init().catch(e=>msg('m1',e.message,'err'))
 </script></body></html>"""
