@@ -81,7 +81,8 @@ PAGE=r"""<!doctype html><html lang='ru'><head><meta charset='utf-8'><meta name='
 <title>Обучение и прогноз добычи</title><style>
 :root{--navy:#142B4D;--blue:#185ABD;--grey:#55616F;--light:#EEF3FA;--line:#B9C7DC;--ok:#15856E;--warn:#B43A3A}
 *{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Calibri,Arial,sans-serif;color:var(--navy);background:#F6F8FC}
-header{background:var(--navy);color:#fff;padding:16px 32px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#BFD4F2;font-size:13px}
+header{background:var(--navy);color:#fff;padding:12px 32px;display:flex;align-items:center;gap:28px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#BFD4F2;font-size:13px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:3px}.brand svg{width:44px;height:44px;display:block}.brand b{font-size:13px;letter-spacing:.6px}
 main{max-width:1280px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
 .side{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}.content{min-width:0}
 .step{padding:14px 16px;border-radius:10px;background:#fff;border:2px solid var(--line);cursor:pointer;font-weight:600;font-size:16px}
@@ -105,7 +106,7 @@ button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}.hin
 @media(max-width:980px){.grid{grid-template-columns:1fr}}
 @media(max-width:760px){main{grid-template-columns:1fr}.side{flex-direction:row;position:static}.step{flex:1}}
 </style></head><body>
-<header><h1>Прогноз добычи месторождения</h1><p>Обучение и прогноз на 6 месяцев · данные: <span id='dp'></span></p></header>
+<header><div class='brand'><svg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'><rect width='48' height='48' rx='12' fill='#185ABD'/><path d='M24 7c2 7 10 11 10 20a10 10 0 0 1-20 0c0-4 2-7 5-9 0 3 1 5 3 5 0-5-1-10 2-16z' fill='#fff'/><path d='M24 24c1 3 5 5 5 9a5 5 0 0 1-10 0c0-3 2-4 3-6 0 2 1 3 2 3 0-2 0-4 0-6z' fill='#FFB020'/><path d='M6 42h36' stroke='#8FB6F0' stroke-width='2' stroke-linecap='round'/></svg><b>GazVPoL</b></div><div><h1>Прогноз добычи месторождения</h1><p>Обучение и прогноз на 6 месяцев · данные: <span id='dp'></span></p></div></header>
 <main>
 <nav class='side'><div class='step active' id='s1' onclick='show(1)'>Обучение<small>Выбор процедуры по истории</small></div><div class='step' id='s2' onclick='show(2)'>Прогноз<small>Прогноз на 6 месяцев вперёд</small></div></nav>
 <div class='content'>
