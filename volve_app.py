@@ -96,7 +96,7 @@ main{max-width:1280px;margin:20px auto;padding:0 20px;display:grid;grid-template
 select,input[type=text]{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;min-width:190px;max-width:100%;width:100%}
 .chk{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:500;color:var(--navy);margin-right:12px}
 button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:15px;font-weight:600;cursor:pointer}button:disabled{background:#9DB5DB;cursor:wait}
-button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}.hint{font-size:12.5px;color:var(--grey);margin-top:12px}
+button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);transition:background .25s ease,color .25s ease}button.ghost:hover{background:var(--blue);color:#fff}.hint{font-size:12.5px;color:var(--grey);margin-top:12px}
 .btnrow{margin-top:12px}
 .msg{padding:10px 14px;border-radius:8px;margin-top:12px;font-size:14px;border:1px solid}.err{background:#FDEEEE;color:var(--warn);border-color:var(--warn)}.okm{background:#E8F5F1;color:var(--ok);border-color:var(--ok)}
 .tw{padding:0;overflow:hidden}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th{background:var(--blue);color:#fff;text-align:left;padding:8px 10px;font-weight:600;font-size:13px;letter-spacing:.01em}td{padding:7px 10px;border-bottom:1px solid var(--line)}tr.best td{font-weight:700;background:var(--light)}
