@@ -92,8 +92,9 @@ main{max-width:1280px;margin:20px auto;padding:0 20px;display:grid;grid-template
 .row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}label{display:block;font-size:13px;color:var(--grey);margin-bottom:4px}
 select,input[type=text]{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;min-width:190px;max-width:100%;width:100%}
 .chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--navy);margin-right:12px}
-button{background:var(--blue);color:#fff;border:2px solid var(--navy);border-radius:8px;padding:10px 20px;font-size:15px;font-weight:600;cursor:pointer}button:disabled{background:#9DB5DB;cursor:wait}
+button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:15px;font-weight:600;cursor:pointer}button:disabled{background:#9DB5DB;cursor:wait}
 button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}.hint{font-size:12.5px;color:var(--grey);margin-top:12px}
+.btnrow{margin-top:12px}
 .msg{padding:10px 14px;border-radius:8px;margin-top:12px;font-size:14px;border:1px solid}.err{background:#FDEEEE;color:var(--warn);border-color:var(--warn)}.okm{background:#E8F5F1;color:var(--ok);border-color:var(--ok)}
 .tw{padding:0;overflow:hidden}table{border-collapse:collapse;width:100%;font-size:14px}th{background:var(--blue);color:#fff;text-align:left;padding:7px 10px}td{padding:7px 10px;border-bottom:1px solid var(--line)}tr.best td{font-weight:700;background:var(--light)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid .card{display:flex;flex-direction:column;gap:10px}.grid .card h2{margin:0}
@@ -110,11 +111,11 @@ button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}.hin
 <section id='p1'><div class='card'><h2>Параметры обучения</h2><div class='fields'>
 <div class='el'><label for='cut'>Дата отсечения (последний известный месяц)</label><select id='cut'></select></div>
 <div class='el'><label>Что прогнозируем</label><div class='row' style='gap:0'><span class='chk'><input type='checkbox' id='foil' checked>Нефть</span><span class='chk'><input type='checkbox' id='fgas' checked>Газ</span></div></div>
-<div class='el'><label>Режим</label><span class='chk'><input type='checkbox' id='hrs'>Использовать фактические часы работы</span></div>
-<div class='el' style='display:flex;align-items:center'><button id='btrain' onclick='doTrain()'>Обучить</button></div></div>
+<div class='el'><label>Режим</label><span class='chk'><input type='checkbox' id='hrs'>Использовать фактические часы работы</span></div></div>
+<div class='btnrow'><button id='btrain' onclick='doTrain()'>Обучить</button></div>
 <div class='hint el'>Выбор процедуры идёт только по внутренней проверке на трёх отсечениях до даты отсечения; будущие значения не используются. Режим с часами — оценка эффекта часов, а не прогноз по настоящему плану.</div><div id='m1'></div></div>
 <div id='tr' class='hidden'></div></section>
-<section id='p2' class='hidden'><div class='card'><h2>Параметры прогноза</h2><div class='fields'><div class='el'><label for='mod'>Обученная модель</label><select id='mod'></select></div><div class='el' style='display:flex;align-items:center'><button id='bfc' onclick='doForecast()'>Построить прогноз</button></div></div><div id='m2'></div></div><div id='fc'></div></section>
+<section id='p2' class='hidden'><div class='card'><h2>Параметры прогноза</h2><div class='fields'><div class='el'><label for='mod'>Обученная модель</label><select id='mod'></select></div></div><div class='btnrow'><button id='bfc' onclick='doForecast()'>Построить прогноз</button></div><div id='m2'></div></div><div id='fc'></div></section>
 </div></main><script>
 const $=id=>document.getElementById(id);let MODEL=null;
 async function api(u,b){const r=await fetch(u,{method:b?'POST':'GET',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const j=await r.json();if(!r.ok)throw new Error(j.error||'Ошибка сервера');return j}
